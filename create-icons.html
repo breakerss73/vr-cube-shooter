@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Icon Generator</title>
+</head>
+<body>
+    <canvas id="icon192" width="192" height="192"></canvas>
+    <canvas id="icon512" width="512" height="512"></canvas>
+    <script>
+        function createIcon(canvasId, size) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Background gradient
+            const gradient = ctx.createRadialGradient(size/2, size/2, 0, size/2, size/2, size/2);
+            gradient.addColorStop(0, '#001133');
+            gradient.addColorStop(1, '#000000');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // VR Cube
+            ctx.fillStyle = '#FF0000';
+            ctx.fillRect(size*0.3, size*0.3, size*0.4, size*0.4);
+            
+            // Crosshair
+            ctx.strokeStyle = '#00FF00';
+            ctx.lineWidth = size * 0.02;
+            ctx.beginPath();
+            ctx.moveTo(size*0.5, size*0.3);
+            ctx.lineTo(size*0.5, size*0.7);
+            ctx.moveTo(size*0.3, size*0.5);
+            ctx.lineTo(size*0.7, size*0.5);
+            ctx.stroke();
+        }
+        
+        createIcon('icon192', 192);
+        createIcon('icon512', 512);
+    </script>
+</body>
+</html>
